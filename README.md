@@ -51,7 +51,7 @@ install.packages(c("shiny", "bslib", "plotly"))
 Clone o repositório e rode o app a partir da pasta do projeto:
 
 ```r
-shiny::runApp("app.R")
+shiny::runApp("app01.R")
 ```
 
 No Positron ou no RStudio, também é possível abrir `app.R` e usar o botão de
