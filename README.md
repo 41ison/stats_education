@@ -1,71 +1,41 @@
-# Sinal ou ruído? Significância estatística em múltiplos testes
+# Educação em Estatística com R/Shiny
 
-Dashboard educativo em R/Shiny que mostra, de forma interativa, por que o
-p-valor ajustado deve ser usado no lugar do p-valor nominal quando milhares
-de testes são feitos ao mesmo tempo, como em proteômica e transcriptômica.
+Coleção de aplicativos interativos em R/Shiny, em português, para o ensino prático de estatística e visualização de dados.
 
-A ideia é uma experiência de "revelação": o volcano plot começa cheio de
-candidatos em vermelho e, ao ativar o ajuste FDR, os pontos que não resistem
-à correção caem para baixo da linha de corte e ficam cinza.
+## Aplicativos
 
-## O que o app mostra
+### `app01.R` — Sinal ou ruído? Significância estatística em múltiplos testes
 
-- **Volcano plot animado:** `log2(Fold Change)` no eixo X e `-log10(p-valor)`
-  no eixo Y, com linha de corte em p = 0,05.
-- **Interruptor "Aplicar Filtro de Acasos (Ajuste FDR)":** alterna o eixo Y
-  entre o p-valor nominal e o p-valor ajustado por Benjamini-Hochberg.
-- **Tooltips educativos:** ao passar o mouse sobre um ponto, o app mostra o
-  p-valor nominal e o ajustado daquela proteína e o que aconteceu com ela.
-- **Caixas de resumo:** candidatos iniciais, sobreviventes ao ajuste e
-  quantos dos pontos em destaque não têm efeito real.
-- **Box de justificativa:** texto explicativo com os números da simulação
-  atual e uma tabela comparando os critérios nominal, FDR e Bonferroni.
+Demonstra por que o **p-valor ajustado (FDR)** deve substituir o p-valor nominal quando milhares de hipóteses são testadas simultaneamente (como em proteômica e transcriptômica).
 
-## Sobre os dados
+- **Experiência interativa:** *volcano plot* animado que alterna entre p-valores nominais e ajustados por Benjamini-Hochberg, revelando quantos candidatos iniciais eram apenas ruído.
+- **Simulação configurável:** controle do total de proteínas, percentual de efeitos reais e número de réplicas por grupo, com comparação entre os critérios nominal, FDR e Bonferroni.
+- **Guia conceitual:** aba dedicada à anatomia do *volcano plot*, escalas `log2(FC)` e `-log10(p)` e história da expressão "estatisticamente significativo".
 
-Os dados são **simulados** a cada execução. O app gera um experimento com
-dois grupos (controle e tratado), no qual uma fração das proteínas tem efeito
-real e o restante é apenas ruído, e aplica um teste t de Welch por proteína.
-Como a verdade é conhecida, é possível contar falsos positivos e efeitos
-reais encontrados por cada critério.
+### `app02.R` — Mesmos números, histórias opostas: por que visualizar os dados
 
-Na barra lateral é possível ajustar:
+Mostra por que tabelas de resumo (média, desvio-padrão, correlação e regressão linear) nunca substituem a inspeção visual dos dados, usando o **Quarteto de Anscombe** e o **Datasaurus Dozen**.
 
-| Controle | Intervalo | Padrão |
-|---|---|---|
-| Proteínas testadas | 500 a 5000 | 3000 |
-| % que realmente mudam | 0 a 20 | 5 |
-| Réplicas por grupo | 3 a 10 | 6 |
-
-O botão "Nova simulação" sorteia um novo experimento com os mesmos
-parâmetros.
+- **Experiência interativa:** interruptor que parte de resumos gráficos idênticos (centroide ± 1 DP e reta de regressão) para revelar os pontos brutos e animar a transição entre diferentes formas com as mesmas estatísticas.
+- **Comparação panorâmica:** painel lado a lado de todos os subconjuntos da coleção selecionada e tabela contrastando métricas clássicas (*r* de Pearson, *R*²) e robustas (mediana/IQR, ρ de Spearman).
+- **Armadilhas e boas práticas:** demonstração interativa do que gráficos de barras (*dynamite plots*) escondem em variáveis contínuas e recomendações de alternativas visuais.
 
 ## Como executar
 
-Requer R (4.1 ou superior) e os pacotes `shiny`, `bslib` e `plotly`:
+Requer **R (4.1 ou superior)** e os pacotes abaixo:
 
 ```r
-install.packages(c("shiny", "bslib", "plotly"))
+install.packages(c("shiny", "bslib", "plotly", "datasauRus"))
 ```
 
-Clone o repositório e rode o app a partir da pasta do projeto:
+A partir da pasta do projeto, execute o aplicativo desejado:
 
 ```r
 shiny::runApp("app01.R")
+shiny::runApp("app02.R")
 ```
 
-No Positron ou no RStudio, também é possível abrir `app.R` e usar o botão de
-execução do app.
-
-## Sugestões de uso em aula
-
-1. Comece com o interruptor desligado e pergunte quantas proteínas "mudaram".
-2. Ative o ajuste FDR e observe quantos candidatos caem.
-3. Coloque "% que realmente mudam" em 0 e mostre que os candidatos nominais
-   continuam aparecendo, mesmo sem nenhum efeito real.
-4. Aumente o número de réplicas e veja mais efeitos reais resistirem ao
-   ajuste.
-5. Compare os três critérios na tabela do box de justificativa.
+No **Positron** ou no **RStudio**, também é possível abrir o arquivo `.R` correspondente e clicar no botão de execução do Shiny (*Run App*).
 
 ## Licença
 
